@@ -1,0 +1,764 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Mona ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 35px 25px;
+      border-radius: 25px;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 2s ease;
+    }
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      animation: glow 2s infinite alternate;
+    }
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .heart {
+      font-size: 3rem;
+      margin: 15px 0;
+      animation: pulse 1.2s infinite;
+    }
+    .btn {
+      margin-top: 25px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #ff2f68;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ff004c;
+      transform: scale(1.08);
+    }
+    .hidden {
+      display: none;
+    }
+    .letter {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 18px;
+      border-radius: 15px;
+      animation: fadeIn 1.5s ease;
+    }
+    .slideshow {
+      margin-top: 20px;
+    }
+    .slideshow img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+    .countdown {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff; }
+      to { text-shadow: 0 0 20px #ffebf0; }
+    }
+     </style>
+     <style>/* Floating Hearts Animation */
+.heart-float {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 9999;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.wish-text {
+  margin-top: 15px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7);
+  min-height: 40px;
+  animation: fadeIn 0.8s ease;
+}
+
+
+</style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+  <source src="bday.mp3" type="audio/mpeg">
+</audio> <div class="container"> 
+    <div class="card">
+      <h1>Happy Birthday Mona 🎉</h1>
+      <h2>Meri Kuch Kuch ❤️</h2><div class="heart">💖</div>
+
+  <p>
+    <h3>Mona, aaj ka din sirf tumhara hai.  Happy b'day . 💫</h3>
+  </p>
+
+  <p>
+   “Happy Birthday Mona 🎂✨
+    Aaj ka din sirf tumhari smile ke naam…
+    Tum jaisi ho waisi hi perfect ho — soft dil, bright mind aur beautiful soul.
+    Har saal ke saath tum aur zyada strong, aur zyada confident, aur aur bhi zyada khoobsurat banti jao.
+    Tumhari har subah naye sapno se bhari ho, har raat sukoon se. 
+    Zindagi tumhe utni hi khushiyan de jitni tum apne aas-paas walon ko deti ho.
+    Stay happy, stay magical, stay blessed. 💖🌸”
+  </p>
+
+  <div id="cakeSection" style="margin-top:20px;">
+  <div id="cake">
+    <div class="candle">🕯️</div>
+    <div class="cake-text">🎂</div>
+  </div>
+  <div id="knife">🔪</div>
+
+  <button class="btn" onclick="cutCake()">Cut the Cake 🎉</button>
+  <div style="margin-top:20px;">
+  <button class="btn" onclick="hug()"> Click Here </button>
+</div>
+<div id="wishBox" style="margin-top:25px;">
+  <button class="btn" onclick="showWish()">💫 A Wish For You (5 baar prss kro)</button>
+  <p id="wishText" class="wish-text"></p>
+</div>
+<button class="scan-btn" onclick="scanMood()">
+  💖 Scan My Mood 💖
+</button>
+
+<p id="moodResult"></p>
+
+
+<p style="margin-top:30px; font-size:0.85rem; opacity:0.75;">
+⚠️ Warning: Is website ko dekhne ke baad baar-baar smile aana normal hai 😄💖
+</p>
+<button class="btn" onclick="scanMood()">One More Smile 😄</button>
+<div class="final-love-text">
+  Made with ❤️ by Aadi — Only for Mona 🌙
+</div>
+<button class="btn" onclick="showSorry()"> Click Here 🤍</button>
+<p id="sorryMessage" style="margin-top:10px; font-size:14px;"></p>
+
+<style>#cake {
+  font-size: 120px;
+  position: relative;
+  transition: transform 0.6s ease;
+}
+
+.candle {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+}
+
+.cut {
+  transform: scale(0.9) rotate(-5deg);
+}
+#cake {
+  font-size: 120px;
+  position: relative;
+  transition: transform 0.6s ease;
+}
+
+.candle {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+}
+
+.cut {
+  transform: scale(0.9) rotate(-5deg);
+}
+
+#cake {
+  font-size: 100px;
+  position: relative;
+  transition: transform 0.5s ease;
+}
+
+#cake.cut {
+  animation: cakeShake 0.6s ease, cakeGlow 1s ease;
+}
+
+@keyframes cakeShake {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(-5deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes cakeGlow {
+  0% { filter: drop-shadow(0 0 0px pink); }
+  50% { filter: drop-shadow(0 0 25px hotpink); }
+  100% { filter: drop-shadow(0 0 0px pink); }
+}
+
+/* Knife animation */
+#knife {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+  font-size: 50px;
+  opacity: 0;
+}
+
+.cut #knife {
+  animation: knifeSlash 0.6s ease forwards;
+}
+
+@keyframes knifeSlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50px) rotate(-45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, 40px) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 120px) rotate(45deg);
+  }
+}
+@keyframes cakeCut {
+  0% { transform: scale(1) rotate(0); }
+  20% { transform: scale(1.05) rotate(2deg); }
+  40% { transform: scale(1.05) rotate(-2deg); }
+  60% { transform: scale(0.95) rotate(1deg); }
+  100% { transform: scale(0.9) rotate(0); }
+}
+
+.cut {
+  animation: cakeCut 0.9s ease forwards;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall 3s linear forwards;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.floating-word {
+  position: fixed;
+  bottom: -30px;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  animation: floatWord linear forwards;
+  z-index: 9999;
+  text-shadow: 0 0 8px rgba(255,255,255,0.6);
+}
+
+@keyframes floatWord {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.4);
+    opacity: 0;
+  }
+}
+.hug-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.hug-emoji {
+  font-size: 120px;
+  animation: hugPulse 1.2s infinite;
+}
+
+.hug-text {
+  margin-top: 15px;
+  font-size: 1.4rem;
+  color: #fff;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes hugPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.hidden {
+  display: none;
+}
+
+.loader {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loader-bar {
+  height: 100%;
+  width: 0%;
+  background: hotpink;
+  animation: load 2s forwards;
+}
+
+@keyframes load {
+  to { width: 100%; }
+}
+.scan-btn {
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(45deg, #ff4e9b, #ff85c1);
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
+}
+
+.scan-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.7);
+}
+
+.scan-btn:active {
+  transform: scale(0.95);
+}
+
+#moodResult {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: deeppink;
+  min-height: 30px;
+}
+.final-love-text {
+  margin-top: 60px;
+  padding: 20px;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: white;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+  opacity: 0.9;
+}
+.before-countdown-text {
+  margin-top: 15px;
+  font-size: 16px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+</style>
+
+
+</style>
+
+  <div id="surprise" class="hidden">
+    <div class="letter">
+      <p>
+        Dear Mona,<br /><br />
+       “Happy Birthday meri pyaari Mona 🎂❤️<br /><br />
+        Pata hai… Tum meri life ka sabse beautiful chapter ho… jab se tum aayi h....
+        duniya mein bahut log milte hain, par kuch hi log dil mein ghar bana lete hain.
+        Tum mere liye wahi ho.
+        Tum sirf meri sub se aachi dost  nahi ho… tum meri dua ho, meri aadat ho, meri smile ka reason ho.
+        Agar kabhi life mushkil lage, bas yaad rakhna — main hamesha tumhare saath hoon.<br /><br />
+        "Mai yahi hu"   Tumahra moonlight 🌝🫂💕. <br /><br />
+        Tumhari har khushi meri zimmedari hai.
+        Main dua karta hoon ki tumhari har khwahish poori ho, har sapna sach ho, aur main hamesha tumhare saath khada rahoon — har khushi, har mushkil mein.
+        Stay the same, stay magical… 
+        Aaj ke din main bas itna kehna chahta hoon — thank you for existing.
+        I love you Dost Meri kuch kuch more than words can explain. 💖”
+        <br /><br />
+
+        Yours always 💕
+      </p>
+    </div>
+    <!-- Hug Animation Overlay -->
+<div id="hugOverlay" class="hug-overlay hidden">
+  <div class="hug-emoji">🫂</div>
+  <p class="hug-text">A warm hug for you Mona 💖</p>
+</div>
+
+
+    <div class="slideshow">
+      <p>Our Memories 📸</p>
+      <img src="HAPPY B’DAY MONA.png" alt="Memory 1" />
+      <img src="Untitled design.png" alt="Memory 1" />
+      <img src="July dump.png" alt="Memory 1" />
+      <img src="July dump (1).png" alt="Memory 2" />
+      <img src="Untitled design (1).png" alt="Memory 2" />
+      <img src="MOONLIGHT&KUCH KCUH.png" alt="Memory 2" />
+      <img src="MOONLIGHT&KUCH KCUH (2).png" alt="Memory 2" />
+
+
+    
+    </div>
+
+      <div class="before-countdown-text">
+  APNE MOONLIGHT KE PASS RETURN AA JAAO 🥺
+</div>
+
+    <div class="countdown" id="countdown"></div>
+  </div>
+</div>
+
+  </div>  <script>
+    function showSurprise() {
+      document.getElementById('surprise').classList.remove('hidden');
+      alert('I love you endlessly ( as a frnd )❤️ Happy Birthday Mona!');
+    }
+
+    // Countdown Timer (set her birthday date here)
+    const birthday = new Date('2026-02-24T00:00:00').getTime();
+    const countdownEl = document.getElementById('countdown');
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = birthday - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        countdownEl.innerHTML = `Time left for Mona's Birthday 🎂: ${days}d ${hours}h ${minutes}m`;
+      } else {
+        countdownEl.innerHTML = '🎉 It’s Mona’s Birthday Today! 🎉';
+      }
+    }, 1000);
+  </script><script>
+  // Floating hearts animation – WORKING
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart-float";
+    heart.innerHTML = "❤️";
+
+    // random left position
+    heart.style.left = Math.random() * 100 + "vw";
+
+    // random animation speed
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    // remove after animation
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  // create heart every 400ms
+  setInterval(createHeart, 400);
+  
+
+  function cutCake() {
+    const cake = document.getElementById("cake");
+    cake.classList.add("cut");
+
+    // small message after cutting
+    setTimeout(() => {
+      alert("🎉 Happy Birthday Mona! 🎂💖 May all your wishes come true!");
+    }, 600);
+  }
+
+  // Floating hearts animation
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart-float";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  setInterval(createHeart, 400);
+
+  // 🎂 Cake cutting + auto surprise
+  function cutCake() {
+    const cake = document.getElementById("cake");
+    cake.classList.add("cut");
+
+    setTimeout(() => {
+      // auto open surprise
+      const surprise = document.getElementById("surprise");
+      surprise.classList.remove("hidden");
+
+      // smooth scroll to surprise
+      surprise.scrollIntoView({ behavior: "smooth" });
+
+      alert("🎉 Happy Birthday Mona! 🎂💖 May all your wishes come true!");
+    }, 800);
+  }
+
+
+function cutCake() {
+  const cake = document.getElementById("cake");
+  cake.classList.add("cut");
+
+  // 🎉 Confetti + hearts burst
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement("div");
+    el.innerHTML = Math.random() > 0.5 ? "🎉" : "💖";
+    el.style.position = "fixed";
+    el.style.left = "50%";
+    el.style.top = "50%";
+    el.style.fontSize = "24px";
+    el.style.animation = `burst 1.5s ease-out forwards`;
+    document.body.appendChild(el);
+
+    el.style.setProperty("--x", `${Math.random()*300-150}px`);
+    el.style.setProperty("--y", `${Math.random()*-300}px`);
+
+    setTimeout(() => el.remove(), 1500);
+  }
+
+  setTimeout(() => {
+    document.getElementById("surprise").classList.remove("hidden");
+    document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+  }, 900);
+}
+
+function cutCake() {
+  const cake = document.getElementById("cake");
+
+  // Cake animation
+  cake.classList.add("cut");
+
+  // Confetti blast
+  for (let i = 0; i < 40; i++) {
+    createConfetti();
+  }
+
+  // Auto open surprise + music
+  setTimeout(() => {
+    document.getElementById("surprise").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+  }, 1000);
+}
+
+// Confetti function
+function createConfetti() {
+  const confetti = document.createElement("div");
+  confetti.className = "confetti";
+  confetti.innerHTML = "🎉";
+
+  confetti.style.left = Math.random() * 100 + "vw";
+  confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+  document.body.appendChild(confetti);
+
+  setTimeout(() => confetti.remove(), 4000);
+}
+
+const words = [
+  "Best Person 💖",
+  "Mona ❤️",
+  "Forever ♾️",
+  "Meri Bklol 🌍",
+  "Kuch Kuch 💕"
+];
+
+function createFloatingWord() {
+  const word = document.createElement("div");
+  word.className = "floating-word";
+
+  // random word
+  word.innerText = words[Math.floor(Math.random() * words.length)];
+
+  // random horizontal position
+  word.style.left = Math.random() * 100 + "vw";
+
+  // random animation speed
+  word.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+  document.body.appendChild(word);
+
+  // remove after animation
+  setTimeout(() => {
+    word.remove();
+  }, 7000);
+}
+
+// create floating word every 600ms
+setInterval(createFloatingWord, 600);
+
+function hug() {
+  alert("🤗 Tight hug for you Mona 💖 I’m always with you!");
+}
+
+function hug() {
+  const hugBox = document.getElementById("hugOverlay");
+  hugBox.classList.remove("hidden");
+
+  // hearts burst
+  for (let i = 0; i < 25; i++) {
+    createHeart();
+  }
+
+  // auto close after 2 sec
+  setTimeout(() => {
+    hugBox.classList.add("hidden");
+  }, 2000);
+}
+
+function scanMood() {
+
+  const moods = [
+    "Mood Detected: Cutest Girl Alive 💕",
+    "Mood Detected: Princess Energy 👑✨",
+    "Mood Detected: Hug Required 🎂🤗",
+    "Mood Detected: 100% My Favorite Person 💖"
+  ];
+
+  const result = document.getElementById("moodResult");
+
+  result.innerHTML = "Scanning... 💫";
+
+  setTimeout(() => {
+    const randomMood = moods[Math.floor(Math.random() * moods.length)];
+    result.innerHTML = randomMood;
+  }, 2000);
+}
+
+
+// ✅ WISH SYSTEM (No Repeat Error Free)
+
+const wishes = [
+  "May your smile always stay this bright, Mona 💖",
+  "Har sapna jo tum dekho, woh sach ho jaaye ✨",
+  "You deserve all the happiness in the world 🌍❤️",
+  "Main hamesha tumhari muskaan ka khayal rakhunga 😊",
+  "Aaj aur hamesha, tum special ho Mona 💕"
+];
+
+let remainingWishes = [...wishes];
+
+function showWish() {
+
+  if (remainingWishes.length === 0) {
+    remainingWishes = [...wishes];
+  }
+
+  const randomIndex = Math.floor(Math.random() * remainingWishes.length);
+  const text = remainingWishes[randomIndex];
+
+  remainingWishes.splice(randomIndex, 1);
+
+  const el = document.getElementById("wishText");
+  el.innerHTML = "";
+
+  let i = 0;
+
+  for (let j = 0; j < 15; j++) createHeart();
+
+  function type() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 40);
+    }
+  }
+
+  type();
+}
+
+function showSorry() {
+  document.getElementById("sorryMessage").innerText = 
+`Mona,
+Agar meri wajah se tumhari kisi se bonding ya relation kharab hua hai, to main dil se maafi chahta hoon.
+Main kabhi nahi chahunga ki meri presence tumhari life me kisi aur cheez ko damage kare.
+Shayad main better handle kar sakta tha situation ko.
+Mujhe maaf kar do agar maine tumhe kisi awkward ya difficult position me dala ch me dil se hoske to maaf kr  do mujhe Sorry haa 
+pta hai mai hr baar sorry bolta hu Lekin DIL SE SORRY 
+.Main yahi hoon. Tumhara moonlight Maaf kr do 🤍`;
+}
+
+
+
+</script>
+</body>
+</html>
+
+
